@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CineDive · Learning Cinematic Language from References for Multi-Shot Video Creation</title>
+<meta name="description" content="Explore how CineDive transfers framing, viewpoint, camera motion and editing rhythm from reference videos to new multi-shot stories.">
+<meta property="og:title" content="CineDive — Learning Cinematic Language from References for Multi-Shot Video Creation">
+<meta property="og:description" content="Compare reference and generated shots, explore the method and see results on 100 reference cases.">
+<meta name="theme-color" content="#faf9ff">
+<link rel="icon" href="mark.png"><link rel="preload" href="display.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="style.css"><script src="site.js" defer></script>
+</head>
+<body id="top">
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+<symbol id="paper" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6M9 16h5"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
+<symbol id="focus" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="1"/><path d="M12 5v14"/></symbol>
+</svg>
+<a class="skip" href="#gallery">Skip to the shot gallery</a>
+<header><div class="bar wide"><a href="#top" class="brand"><img src="mark.png" alt="" width="36" height="33">Cine<i>Dive</i></a>
+<nav aria-label="Main"><a href="#gallery">Gallery</a><a href="#method">Method</a><a href="#results">Results</a><a href="#citation">Citation</a></nav>
+<a class="headerpaper" href="CineDive.pdf" target="_blank" rel="noopener">Paper <svg><use href="#up"/></svg></a>
+<button class="mobile" aria-expanded="false" aria-label="Toggle navigation"><svg viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></svg></button></div></header>
+<main>
+<section class="hero" aria-labelledby="title">
+<div class="edge left" aria-hidden="true"><div class="film"><img src="museum4.webp" alt=""><img src="tea2.webp" alt=""><img src="tea3.webp" alt=""></div></div>
+<div class="edge right" aria-hidden="true"><div class="film"><img src="pilot3.webp" alt=""><img src="pilot2.webp" alt=""><img src="bridge4.webp" alt=""></div></div>
+<div class="heroContent">
+<h1 id="title"><span class="mark">Cine<i>Dive</i><svg class="flare" viewBox="0 0 60 62" aria-hidden="true"><path d="M25 9Q27 32 47 33Q27 35 25 57Q23 35 3 33Q23 32 25 9"/><path d="M48 0Q49 11 59 12Q49 13 48 24Q47 13 37 12Q47 11 48 0"/></svg></span>
+<span class="subtitle">Learning Cinematic Language from References<br class="desktop"> for Multi-Shot Video Creation</span></h1>
+<div class="authors"><span>Chubin Chen<sup>1</sup></span><span>Yang Jin<sup>2*</sup></span><span>Kaixing Yang<sup>3</sup></span><span>Weilun Feng<sup>4</sup></span><span>Kun Xu<sup>2*</sup></span><span>Dan Xu<sup>5†</sup></span></div>
+<div class="affils"><span><sup>1</sup>Tsinghua University</span> <span><sup>2</sup>Peking University</span> <span><sup>3</sup>Renmin University of China</span><br class="desktop">
+<span><sup>4</sup>Institute of Computing Technology, Chinese Academy of Sciences</span> <span><sup>5</sup>The Hong Kong University of Science and Technology</span></div>
+<div class="roles"><span>* Project leader</span> <span>† Corresponding author</span></div>
+<div class="resources"><a class="btn primary" href="CineDive.pdf" target="_blank" rel="noopener"><svg><use href="#paper"/></svg>Read paper</a><a class="btn" href="https://arxiv.org/abs/2612.23824" target="_blank" rel="noopener">arXiv <svg><use href="#up"/></svg></a><a class="btn" href="#citation"><b class="braces">{ }</b> BibTeX</a></div>
+</div>
+</section>
+<section id="gallery" class="section wide">
+<div class="sectionhead"><div><div class="kicker">01 &nbsp; / &nbsp; Shot gallery</div><h2>Same direction, <i>new story.</i></h2></div>
+<p>Compare the reference with CineDive, shot by shot. Select a frame to examine how the composition carries over.</p></div>
+<div id="scenes" class="controls" role="group" aria-label="Choose a scene"></div>
+<div class="galleryTop"><h3 id="sceneTitle"></h3><div class="switch" role="group" aria-label="Gallery layout"><button id="gridBtn" aria-pressed="true"><svg><use href="#grid"/></svg>Grid</button><button id="pairBtn" aria-pressed="false"><svg><use href="#focus"/></svg>Shot pair</button></div></div>
+<div id="compare"><label for="baseline">Compare with</label><select id="baseline"><option value="">Choose a baseline</option><option value="trans">CineTrans</option><option value="holo">HoloCine</option><option value="master">MultiShotMaster</option><option value="story">StoryDiffusion + Wan-I2V</option><option value="all">All four baselines</option></select><span>Figure 3 · Matched shot positions</span></div>
+<div id="board"></div>
+<div id="caption" aria-live="polite"></div>
+<noscript>See the <a href="CineDive.pdf#page=6">qualitative comparison in the paper</a>. Enable JavaScript for the interactive gallery.</noscript>
+</section>
+<section id="method" class="band"><div class="section wide">
+<div class="kicker">02 &nbsp; / &nbsp; Method</div><h2>How CineDive works</h2>
+<div class="methodlayout">
+<div><p class="intro">A reference video shows how to film a scene. A screenplay specifies what happens. CineDive learns to bring the two together in a single generation.</p>
+<details open><summary>Two streams, one sequence</summary><p>A Mixture-of-Transformers processes the reference and target in parallel. The reference stream uses 10 of the backbone’s 40 blocks. The target stream generates the new story.</p></details>
+<details><summary>Shot-aligned attention</summary><p>Each target shot attends to its corresponding reference shot. Within each stream, attention still spans the full sequence, so a cut can change the viewpoint without losing the wider context.</p></details>
+<details><summary>Generation, continuation and completion</summary><p>Each frame has its own flow timestep. The model can start with no footage, continue a supplied opening or fill a gap between observed shots.</p></details></div>
+<button id="diagram" aria-label="Enlarge method diagram"><img src="architecture.webp" alt="Reference and target diffusion transformers exchange information through shot-aligned attention. A timestep embedder conditions individual frames." loading="lazy"><span><svg><use href="#expand"/></svg> Enlarge figure</span></button></div>
+<details class="abstract"><summary>Read the abstract</summary><p>Cinematic multi-shot video generation requires both holistic control over cinematic language and versatile support for diverse creation modes. Existing methods largely rely on textual prompts or condition-specific modules, making it difficult to convey complex directorial intent and flexibly accommodate partially observed footage. To address these limitations, we introduce CineDive, a unified framework for reference-guided multi-shot video creation. CineDive leverages in-context learning through a Mixture-of-Transformers (MoT) architecture, where reference and target video streams interact via contextual attention to infer the reference’s cinematography and narrative pacing for the target screenplay. To further support flexible creation, we propose frame-wise flow timestep conditioning, which independently manages per-frame noise levels according to assigned flow timesteps, seamlessly integrating target observations at arbitrary temporal positions. Extensive experiments demonstrate that CineDive outperforms existing methods in cinematography adherence, narrative pacing alignment and visual quality, providing a unified solution for versatile multi-shot creation modes.</p></details>
+</div></section>
+<section id="results" class="section wide"><div class="sectionhead"><div><div class="kicker">03 &nbsp; / &nbsp; Results</div><h2>Across 100 reference cases</h2></div><p>CineDive scores highest on all three measures of cinematic language. Select a metric to rank the five methods.</p></div>
+<div class="tableScroll" tabindex="0" role="region" aria-label="Results from Table 1, scroll to see more metrics"><table><thead><tr><th scope="col">Method</th><th colspan="3" scope="colgroup">Cinematic language</th><th colspan="3" scope="colgroup">Visual consistency</th><th scope="col">Quality</th></tr><tr id="metrics"></tr></thead><tbody id="scores"></tbody></table></div>
+<p class="note" id="metricNote" aria-live="polite"></p>
+<p class="note">Table 1 · Higher is better. Bold indicates the best score, including ties. A dash indicates unsupported conditioning.</p>
+</section>
+<section id="citation" class="band"><div class="section wide"><div class="kicker">04 &nbsp; / &nbsp; Citation</div><div class="citehead"><h2>Cite CineDive</h2><button id="copyBtn" class="btn"><svg><use href="#copy"/></svg><span aria-live="polite">Copy BibTeX</span></button></div>
+<pre id="bib">@misc{chen2026cinedive,
+  title = {{CineDive}: Learning Cinematic Language from References for Multi-Shot Video Creation},
+  author = {Chubin Chen and Yang Jin and Kaixing Yang and Weilun Feng and Kun Xu and Dan Xu},
+  year = {2026},
+  eprint = {2612.23824},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CV},
+  url = {https://arxiv.org/abs/2612.23824}
+}</pre></div></section>
+</main>
+<footer class="wide"><a class="brand" href="#top"><img src="mark.png" width="30" height="28" alt="">Cine<i>Dive</i></a><a href="#top">Back to top ↑</a></footer>
+<dialog id="viewer" aria-labelledby="viewTitle"><div class="dialoghead"><strong id="viewTitle">Shot pair</strong><button aria-label="Close" id="dismiss"><svg><use href="#close"/></svg></button></div><div id="large"></div></dialog>
+</body></html>
